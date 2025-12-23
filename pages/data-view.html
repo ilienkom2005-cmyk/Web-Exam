@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Просмотр доступных авиарейсов и оформление бронирования." />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta property="og:title" content="Рейсы — Система бронирования" />
+  <meta property="og:description" content="Ознакомьтесь с доступными авиарейсами и забронируйте билет." />
+  <title>Рейсы — Бронирование авиабилетов</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <header class="bg-white shadow-sm">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-blue-600">✈️ Рейсы</h1>
+      <button id="logout-btn" class="text-red-600 hover:underline text-sm">Выйти</button>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-8 max-w-4xl">
+    <!-- Фильтры -->
+    <div class="mb-6 bg-white p-4 rounded shadow">
+      <div class="mb-4">
+        <label for="filter-cost" class="block mb-2 font-medium">Фильтр по стоимости (от)</label>
+        <input
+          type="number"
+          id="filter-cost"
+          placeholder="Минимальная стоимость"
+          class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+
+      <div class="mb-4">
+        <label for="filter-time" class="block mb-2 font-medium">Фильтр по времени (до, часов)</label>
+        <input
+          type="number"
+          id="filter-time"
+          placeholder="Максимальное время"
+          class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500"
+        />
+      </div>
+    </div>
+
+    <!-- Список рейсов -->
+    <div id="flights-list" class="space-y-4 mb-8"></div>
+
+    <!-- Сообщение, если рейсов нет -->
+    <div id="empty-message" class="text-center text-gray-500 mt-8 hidden">
+      Нет рейсов для отображения.
+    </div>
+
+    <!-- Форма бронирования (видна только клиентам) -->
+    <div id="booking-form-section" class="bg-white p-6 rounded shadow mt-8">
+      <h3 class="text-xl font-semibold mb-4">Оформить бронирование</h3>
+      <form id="booking-form" class="space-y-4">
+        <div>
+          <label for="flight-id" class="block mb-1 font-medium">Выберите рейс</label>
+          <select id="flight-id" required
+            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="">— Выберите рейс —</option>
+          </select>
+        </div>
+        <div>
+          <label for="passenger-name" class="block mb-1 font-medium">Имя пассажира</label>
+          <input type="text" id="passenger-name" required
+            class="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <button type="submit"
+          class="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 rounded transition">
+          Забронировать
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <!-- Уведомления (можно скрыть или заменить на alert) -->
+  <div id="toast" class="hidden fixed top-4 right-4 px-4 py-2 rounded shadow text-white z-50"></div>
+
+  <!-- Подключение скриптов -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/data-view.js"></script>
+</body>
+</html>

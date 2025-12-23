@@ -1,0 +1,12 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    container_name: web-app
+    ports:
+      - "8080:80"
+    volumes:
+      # Для удобства разработки: изменения в public/ сразу отражаются в контейнере
+      - ./Web-Exam:/usr/share/nginx/html:ro
+    restart: unless-stopped

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Система бронирования авиабилетов: поиск рейсов, управление бронированиями и администрирование данных." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Бронирование авиабилетов — Главная" />
+  <meta property="og:description" content="Официальный сайт системы бронирования авиабилетов. Авторизуйтесь, чтобы управлять рейсами и бронированиями." />
+  <meta property="og:type" content="website" />
+  <title>Бронирование авиабилетов — Главная</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <header class="bg-white shadow-sm">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-blue-600">✈️ Бронирование авиабилетов</h1>
+      <nav>
+        <ul class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4">
+          <li><a href="index.html" class="font-medium text-blue-600">Главная</a></li>
+          <li><a href="pages/auth.html" class="font-medium hover:text-blue-600 transition">Вход</a></li>
+          <li><a href="pages/data-view.html" class="font-medium hover:text-blue-600 transition">Рейсы</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-12">
+    <section class="text-center max-w-3xl mx-auto">
+      <h2 class="text-3xl font-bold mb-6">Добро пожаловать в систему бронирования авиабилетов</h2>
+      <p class="text-lg mb-6">
+        Это веб-приложение предназначено для управления авиарейсами, бронированиями и справочными данными.
+      </p>
+      <p class="mb-8 text-gray-700">
+        Авторизуйтесь, чтобы получить доступ к панели управления, добавлять новые рейсы, управлять бронированиями
+        или просматривать доступные направления.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a href="pages/auth.html"
+          class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition shadow-md">
+          Войти в систему
+        </a>
+        <a href="pages/data-view.html"
+          class="border border-blue-600 text-blue-600 hover:bg-blue-50 font-medium py-3 px-6 rounded-lg transition">
+          Просмотреть рейсы
+        </a>
+      </div>
+    </section>
+
+    <section class="mt-16 max-w-4xl mx-auto bg-white p-6 rounded-lg shadow">
+      <h3 class="text-2xl font-semibold mb-4 text-center">Основные возможности</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
+        <div class="text-center p-4">
+          <div class="text-blue-600 text-4xl mb-3">🛫</div>
+          <h4 class="font-bold text-lg mb-2">Управление рейсами</h4>
+          <p class="text-gray-600">Добавляйте, редактируйте и удаляйте авиарейсы: стоимость, маршрут, время в пути.</p>
+        </div>
+        <div class="text-center p-4">
+          <div class="text-blue-600 text-4xl mb-3">🎫</div>
+          <h4 class="font-bold text-lg mb-2">Бронирования</h4>
+          <p class="text-gray-600">Создавайте и управляйте бронированиями пассажиров по направлениям.</p>
+        </div>
+        <div class="text-center p-4">
+          <div class="text-blue-600 text-4xl mb-3">🔐</div>
+          <h4 class="font-bold text-lg mb-2">Безопасность</h4>
+          <p class="text-gray-600">Доступ к системе только после авторизации. Данные изолированы и защищены.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-gray-100 mt-16 py-6">
+    <div class="container mx-auto px-4 text-center text-sm text-gray-600">
+      &copy; 2025 Система бронирования авиабилетов. Все права защищены.
+    </div>
+  </footer>
+</body>
+</html>

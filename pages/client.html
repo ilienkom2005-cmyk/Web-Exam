@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Бронирование авиабилетов для клиентов." />
+  <title>Бронирование — Клиент</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <header class="bg-white shadow-sm">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-blue-600">✈️ Бронирование билетов</h1>
+      <button id="logout-btn" class="text-red-600 hover:underline">Выйти</button>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-8">
+    <h2 class="text-2xl font-bold mb-6">Добро пожаловать, клиент!</h2>
+
+
+    <p class="mb-4">Здесь вы можете ознакомиться с доступными авиарейсами и выбрать подходящий для бронирования.</p>
+    
+    <div class="mt-8 text-center">
+      <a href="data-view.html"
+        class="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium py-3 px-6 rounded-lg transition shadow-md">
+        Посмотреть доступные рейсы
+      </a>
+    </div>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/utils.js"></script>
+</body>
+</html>

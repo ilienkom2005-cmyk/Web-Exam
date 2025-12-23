@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Панель управления данными системы бронирования." />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Панель управления — Бронирование билетов</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans">
+  <header class="bg-white shadow-sm">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <h1 class="text-xl font-bold text-blue-600">Панель управления</h1>
+      <button id="logout-btn" class="text-red-600 hover:underline">Выйти</button>
+    </div>
+  </header>
+
+  <main class="container mx-auto px-4 py-8 max-w-2xl">
+    <!-- Табы -->
+    <div class="flex border-b border-gray-300 mb-6">
+      <button id="tab-booking" class="px-4 py-2 font-medium border-b-2 border-blue-600 text-blue-600">Бронирования</button>
+      <button id="tab-flight" class="px-4 py-2 font-medium text-gray-500 hover:text-gray-700">Рейсы</button>
+      <button id="tab-post" class="px-4 py-2 font-medium text-gray-500 hover:text-gray-700">Роли</button>
+    </div>
+
+    <!-- Форма -->
+    <form id="item-form" class="bg-white p-6 rounded shadow mb-8">
+      <input type="hidden" id="item-id" value="" />
+      <input type="hidden" id="item-type" value="" /> <!-- booking / flight / post -->
+      <h2 class="text-xl font-semibold mb-4" id="form-title">Добавить запись</h2>
+      <div id="form-fields" class="space-y-4">
+        <!-- Поля будут заполняться динамически -->
+      </div>
+      <div class="flex gap-3">
+        <button type="submit"
+          class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white font-medium rounded transition">
+          Сохранить
+        </button>
+        <button type="button" id="cancel-btn" class="px-4 py-2 border border-gray-400 rounded hover:bg-gray-100">
+          Отмена
+        </button>
+      </div>
+    </form>
+
+    <!-- Список записей -->
+    <div id="items-list" class="space-y-3">
+      <!-- Записи будут подгружаться сюда -->
+    </div>
+
+    <!-- Сообщение "пусто" -->
+    <div id="empty-message" class="text-center text-gray-500 mt-6 hidden">
+      Нет записей. Добавьте первую!
+    </div>
+  </main>
+
+  <div id="toast" class="hidden fixed top-4 right-4 px-4 py-2 rounded shadow text-white z-50"></div>
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/utils.js"></script>
+  <script src="../js/crud.js"></script>
+</body>
+</html>
